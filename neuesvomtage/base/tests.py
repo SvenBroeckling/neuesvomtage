@@ -7,6 +7,8 @@ Replace this with more appropriate tests for your application.
 
 from django.test import TestCase
 
+from base.templatetags.base_extras import highlight_entry_title, highlight_search
+
 
 class SimpleTest(TestCase):
     def test_basic_addition(self):
@@ -14,3 +16,30 @@ class SimpleTest(TestCase):
         Tests that 1 + 1 always equals 2.
         """
         self.assertEqual(1 + 1, 2)
+
+
+class HighlightSearchTests(TestCase):
+    def test_highlights_case_insensitive_matches_and_escapes_feed_titles(self):
+        result = highlight_search("<News> daily NEWS", "news")
+
+        self.assertEqual(
+            str(result),
+            '&lt;<span class="search-accent">News</span>&gt; daily '
+            '<span class="search-accent">NEWS</span>',
+        )
+
+    def test_returns_text_unchanged_without_search_query(self):
+        self.assertEqual(highlight_search("Daily news", ""), "Daily news")
+
+    def test_highlights_top_words_only_as_whole_words(self):
+        result = highlight_entry_title("Climate change is climatically relevant", None, ["climate"])
+
+        self.assertEqual(
+            str(result),
+            '<span class="top-word-accent">Climate</span> change is climatically relevant',
+        )
+
+    def test_search_highlight_takes_precedence_over_top_word_highlight(self):
+        result = highlight_entry_title("News roundup", "news", ["news"])
+
+        self.assertEqual(str(result), '<span class="search-accent">News</span> roundup')

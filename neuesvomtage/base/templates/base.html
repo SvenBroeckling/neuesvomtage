@@ -16,12 +16,16 @@
               var layout = localStorage.getItem('layout') || 'multi';
               var cls = layout === 'single' ? 'layout-single' : 'layout-multi';
               document.documentElement.classList.add(cls);
+              if (localStorage.getItem('highlight-top-words') !== 'false') {
+                  document.documentElement.classList.add('highlight-top-words');
+              }
           } catch (e) { /* ignore */
           }
       })();
   </script>
   {% compress css %}
     <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'fonts/source-sans-3.css' %}">
     <link rel="stylesheet" href="{% static 'theme/theme.scss' %}" type="text/x-scss">
   {% endcompress %}
   <script src="{% static 'js/theme_switcher.js' %}"></script>
@@ -56,6 +60,8 @@
               aria-label="{% trans 'Switch layout' %}" aria-pressed="false"><i class="fas fa-columns fa-fw" aria-hidden="true"></i>
         <span class="d-inline d-md-none">{% trans 'Switch layout' %}</span>
       </button>
+      <button id="top-word-highlight-toggle" class="btn btn-utility mb-2 mb-md-0 me-2" type="button"
+              aria-label="{% trans 'Highlight top words' %}" aria-pressed="false"><i class="fas fa-highlighter fa-fw" aria-hidden="true"></i></button>
       <form class="search-form d-flex" action="/" method="get">
         <div class="input-group">
           <input class="form-control" name="q" value="{{ q|default:"" }}" type="search"
@@ -86,6 +92,7 @@
   <script src="{% static 'vendor/masonry/masonry.pkgd.min.js' %}"></script>
   <script src="{% static 'vendor/fontawesome/js/all.min.js' %}"></script>
   <script src="{% static 'js/layout_switcher.js' %}"></script>
+  <script src="{% static 'js/top_word_highlight_switcher.js' %}"></script>
   <script src="{% static 'js/base.js' %}"></script>
 {% endcompress %}
 </body>

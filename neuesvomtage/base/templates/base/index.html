@@ -101,7 +101,8 @@
                       {% entry_list feed q=q limit=7 as entry_list %}
                       {% for e in entry_list %}
                         <li>
-                          <a href="{{ e.url }}">{{ e }}</a> <span
+                          {% highlight_entry_title e q top_word_values as highlighted_title %}
+                          <a href="{{ e.url }}">{{ highlighted_title }}</a> <span
                                 class="{% if e.is_new %}new{% endif %} small text-muted"
                                 title="{{ e.created_at|date:"d.m.Y H:i" }}">{{ e.created_at|naturalday }} {{ e.created_at|date:"H:i" }}</span>
                         </li>
@@ -146,7 +147,8 @@
                 {% entry_list feed q=q limit=7 as entry_list %}
                 {% for e in entry_list %}
                   <li class="mb-1">
-                    <a href="{{ e.url }}">{{ e }}</a>
+                    {% highlight_entry_title e q top_word_values as highlighted_title %}
+                    <a href="{{ e.url }}">{{ highlighted_title }}</a>
                     <span class="{% if e.is_new %}new{% endif %} small text-muted ms-2"
                           title="{{ e.created_at|date:"d.m.Y H:i" }}">{{ e.created_at|naturalday }} {{ e.created_at|date:"H:i" }}</span>
                   </li>

@@ -10,7 +10,8 @@
                     <ul>
                 {% endifchanged %}
                 <li>
-                    <a href="{{ e.url }}">{{ e }}</a>
+                    {% highlight_entry_title e q top_word_values as highlighted_title %}
+                    <a href="{{ e.url }}">{{ highlighted_title }}</a>
                     <span class="{% if e.is_new %}new{% endif %} small"
                           title="{{ e.created_at|date:"d.m.Y H:i" }}">{{ e.created_at|naturalday }} {{ e.created_at|date:"H:i" }}</span>
                 </li>
