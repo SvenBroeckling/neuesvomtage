@@ -4,11 +4,11 @@
 {% block content %}
   {% regroup feed_list by category as feeds %}
 
-  <div class="modal" tabindex="-1" id="feedModal">
-    <div class="modal-dialog modal-lg">
+  <div class="modal fade" tabindex="-1" id="feedModal" aria-labelledby="feedModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">{% trans 'Feed' %}</h5>
+          <h2 class="modal-title fs-5" id="feedModalTitle">{% trans 'Feed' %}</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -20,11 +20,11 @@
     </div>
   </div>
 
-  <div class="modal" tabindex="-1" id="sortModal">
-    <div class="modal-dialog modal-lg">
+  <div class="modal fade" tabindex="-1" id="sortModal" aria-labelledby="sortModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">{% trans 'Sort feeds' %}</h5>
+          <h2 class="modal-title fs-5" id="sortModalTitle">{% trans 'Sort feeds' %}</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -33,21 +33,21 @@
               {% for f in c.list %}
                 <li class="list-group-item sort-source" data-source-id="{{ f.id }}">
                   {% thumbnail f.favicon "32x32" as im %}
-                    <img class="source-img me-1" src="{{ im.url }}">
+                    <img class="source-img me-1" src="{{ im.url }}" alt="" width="32" height="32">
                   {% endthumbnail %}
                   {{ f }}
                   <button
                           class="btn btn-sm btn-danger float-end ms-1 sort-hide"
-                          type="button"><i class="fas fa-times"></i></button>
+                          type="button" aria-label="{% trans 'Hide source' %}"><i class="fas fa-times" aria-hidden="true"></i></button>
                   <button
                           class="btn btn-sm btn-success float-end ms-1 sort-move-down"
-                          type="button"><i class="fas fa-arrow-down"></i></button>
+                          type="button" aria-label="{% trans 'Move source down' %}"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
                   <button
                           class="btn btn-sm btn-success float-end ms-1 sort-move-up"
-                          type="button"><i class="fas fa-arrow-up"></i></button>
+                          type="button" aria-label="{% trans 'Move source up' %}"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
                   <button
                           class="btn btn-sm btn-success float-end ms-1 sort-move-top"
-                          type="button"><i class="fas fa-arrow-up"></i><i class="fas fa-arrow-up"></i></button>
+                          type="button" aria-label="{% trans 'Move source to top' %}"><i class="fas fa-arrow-up" aria-hidden="true"></i><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
                 </li>
               {% endfor %}
             {% endfor %}
@@ -61,20 +61,19 @@
   </div>
 
   {% if top_words.exists %}
-    <div class="row mb-3 text-center">
-      <div class="col-12">
+    <section class="topic-bar" aria-label="{% trans 'Popular topics' %}">
+      <div class="topic-list">
         {% for tw in top_words.top_10 %}
           <a href="/?q={{ tw.word }}"><span
-                  class="badge fs-6 {% if tw.word|lower == q|lower %}bg-success{% else %}bg-secondary{% endif %} text-capitalize me-1 mb-2">{{ tw.word }}</span></a>
+                  class="badge {% if tw.word|lower == q|lower %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">{{ tw.word }}</span></a>
         {% endfor %}
-        <a href="" class="top-10-show-all"><span
-                class="badge bg-secondary fs-6 text-capitalize me-1 mb-2">...</span></a>
+        <button type="button" class="top-10-show-all topic-more" aria-label="{% trans 'Show all popular topics' %}">…</button>
         {% for tw in top_words.rest %}
           <a href="/?q={{ tw.word }}" class="d-none top-10-rest"><span
-                  class="badge {% if tw.word|lower == q|lower %}bg-success{% else %}bg-secondary{% endif %} fs-6 text-capitalize me-1 mb-2">{{ tw.word }}</span></a>
+                  class="badge {% if tw.word|lower == q|lower %}bg-success{% else %}bg-secondary{% endif %} text-capitalize">{{ tw.word }}</span></a>
         {% endfor %}
       </div>
-    </div>
+    </section>
   {% endif %}
 
   <div class="view-multi">
@@ -84,18 +83,18 @@
           {% for feed in category.list %}
             {% if feed.entry_set.exists %}
               <div class="col-12 col-md-6 col-xl-4 source" data-source-id="{{ feed.id }}">
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <a href="{{ feed.site_url }}" class="no-decoration">
+                <article class="card feed-card mb-4">
+                  <div class="card-header feed-card-header">
+                    <a href="{{ feed.site_url }}" class="no-decoration feed-source-link">
                       {% thumbnail feed.favicon "32x32" as im %}
-                        <img class="source-img me-1" src="{{ im.url }}">
+                        <img class="source-img me-2" src="{{ im.url }}" alt="" width="32" height="32">
                       {% endthumbnail %}
                       {{ feed.title }}
                     </a>
-                    <a class="float-end"
-                       href=""
+                    <button class="btn btn-icon ms-2"
+                       type="button" aria-label="{% trans 'Sort sources' %}"
                        data-bs-toggle="modal"
-                       data-bs-target="#sortModal"><i class="fas fa-sort"></i></a>
+                       data-bs-target="#sortModal"><i class="fas fa-sort" aria-hidden="true"></i></button>
                   </div>
                   <div class="card-body">
                     <ul>
@@ -109,14 +108,14 @@
                       {% endfor %}
                     </ul>
 
-                    <a class="card-link no-decoration"
-                       href=""
+                    <button class="btn btn-link feed-more"
+                       type="button"
                        data-modal-title="{{ feed }}"
                        data-update-url="{% url 'base:xhr_feed_older_news' feed_id=feed.id %}?q={{ q|default:"" }}"
                        data-bs-toggle="modal"
-                       data-bs-target="#feedModal">{% trans 'Older news' %}</a>
+                       data-bs-target="#feedModal">{% trans 'Older news' %}<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></button>
                   </div>
-                </div>
+                </article>
               </div>
             {% endif %}
           {% endfor %}
@@ -133,15 +132,15 @@
             <div class="single-feed mb-4 pb-3 px-3 source border-bottom" data-source-id="{{ feed.id }}">
               <div class="single-feed-header d-flex align-items-center justify-content-between mb-2">
                 <div class="">
-                  <a href="{{ feed.site_url }}" class="no-decoration fw-semibold d-flex align-items-center">
+                    <a href="{{ feed.site_url }}" class="no-decoration fw-semibold d-flex align-items-center feed-source-link">
                     {% thumbnail feed.favicon "64x64" as im %}
-                      <img class="source-img me-2" src="{{ im.url }}">
+                      <img class="source-img me-2" src="{{ im.url }}" alt="" width="32" height="32">
                     {% endthumbnail %}
                     <span class="fs-4">{{ feed.title }}</span>
                   </a>
                 </div>
-                <a class="text-decoration-none" href="" data-bs-toggle="modal" data-bs-target="#sortModal"><i
-                        class="fas fa-sort"></i></a>
+                <button class="btn btn-icon" type="button" aria-label="{% trans 'Sort sources' %}" data-bs-toggle="modal" data-bs-target="#sortModal"><i
+                        class="fas fa-sort" aria-hidden="true"></i></button>
               </div>
               <ul class="single-feed-list">
                 {% entry_list feed q=q limit=7 as entry_list %}
@@ -154,9 +153,9 @@
                 {% endfor %}
               </ul>
               <div class="mt-2">
-                <a class="no-decoration" href="" data-modal-title="{{ feed }}"
+                <button class="btn btn-link feed-more px-0" type="button" data-modal-title="{{ feed }}"
                    data-update-url="{% url 'base:xhr_feed_older_news' feed_id=feed.id %}?q={{ q|default:"" }}"
-                   data-bs-toggle="modal" data-bs-target="#feedModal">{% trans 'Older news' %}</a>
+                   data-bs-toggle="modal" data-bs-target="#feedModal">{% trans 'Older news' %}<i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></button>
               </div>
             </div>
           {% endif %}

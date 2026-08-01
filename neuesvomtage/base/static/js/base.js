@@ -4,7 +4,7 @@ $(function () {
         const trigger = $(event.relatedTarget);
         const modal = $(this);
 
-        modal.find('h5').text(trigger.data('modal-title'));
+        modal.find('.modal-title').text(trigger.data('modal-title'));
         modal.find('.modal-body').load(trigger.data('update-url'));
     });
 

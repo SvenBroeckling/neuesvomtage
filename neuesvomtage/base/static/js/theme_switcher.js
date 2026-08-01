@@ -70,7 +70,7 @@
         document.querySelectorAll('[data-bs-theme-value]')
             .forEach(toggle => {
                 toggle.addEventListener('click', () => {
-                    const theme = getStoredTheme() === 'dark' ? 'light' : 'dark'
+                    const theme = getPreferredTheme() === 'dark' ? 'light' : 'dark'
                     setStoredTheme(theme)
                     setTheme(theme)
                     showActiveTheme(theme, true)

@@ -3,6 +3,7 @@ import random
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.utils.html import format_html
 from django.views.generic import TemplateView
 
 from base.models import Entry, Feed
@@ -31,8 +32,14 @@ class IndexView(TemplateView):
         if headline.feed.id == answer.id:
             messages.success(
                 request,
-                'Korrekt: <a href="%s">%s</a> ist %s'
-                % (headline.url, headline.title, answer.title),
+                format_html(
+                    '<span class="quiz-result-label">Richtig</span>'
+                    '<span class="quiz-result-copy">&bdquo;<a href="{}">{}</a>&ldquo; '
+                    'stammt von <strong>{}</strong>.</span>',
+                    headline.url,
+                    headline.title,
+                    answer.title,
+                ),
             )
 
             if request.session.get("streak", None) is not None:
@@ -43,8 +50,14 @@ class IndexView(TemplateView):
         else:
             messages.error(
                 request,
-                'Falsch: <a href="%s">%s</a> ist %s'
-                % (headline.url, headline.title, headline.feed.title),
+                format_html(
+                    '<span class="quiz-result-label">Falsch</span>'
+                    '<span class="quiz-result-copy">&bdquo;<a href="{}">{}</a>&ldquo; '
+                    'stammt von <strong>{}</strong>.</span>',
+                    headline.url,
+                    headline.title,
+                    headline.feed.title,
+                ),
             )
             if request.session.get("streak", None) is not None:
                 del request.session["streak"]

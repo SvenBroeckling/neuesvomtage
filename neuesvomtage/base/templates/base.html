@@ -27,11 +27,12 @@
   <script src="{% static 'js/theme_switcher.js' %}"></script>
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
-<nav class="navbar navbar-expand-md mb-4 pt-1 pb-1">
+<a class="skip-link" href="#main-content">{% trans "Skip to content" %}</a>
+<nav class="navbar navbar-expand-md site-nav">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">NeuesVomTage</a>
+    <a class="navbar-brand" href="/" translate="no">NeuesVomTage</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
             aria-expanded="false" aria-label="Toggle navigation">
@@ -47,18 +48,18 @@
              href="{% url 'base:contact' %}">{% trans 'Contact / Data privacy' %}</a>
         </li>
       </ul>
-      <button data-bs-theme-value="light" class="btn btn-outline-secondary mb-2 mb-md-0 me-2"><i
-              class="fas fa-moon fa-fw"></i>
+      <button data-bs-theme-value="light" class="btn btn-utility mb-2 mb-md-0 me-2" type="button"
+              aria-label="{% trans 'Switch theme' %}" aria-pressed="false"><i class="fas fa-moon fa-fw" aria-hidden="true"></i>
         <span class="d-inline d-md-none">{% trans 'Switch theme' %}</span>
       </button>
-      <button id="layout-toggle" class="btn btn-outline-secondary mb-2 mb-md-0 me-2"
-              aria-label="{% trans 'Switch layout' %}"><i class="fas fa-columns fa-fw"></i>
+      <button id="layout-toggle" class="btn btn-utility mb-2 mb-md-0 me-2" type="button"
+              aria-label="{% trans 'Switch layout' %}" aria-pressed="false"><i class="fas fa-columns fa-fw" aria-hidden="true"></i>
         <span class="d-inline d-md-none">{% trans 'Switch layout' %}</span>
       </button>
-      <form class="d-flex" action="/" method="get">
+      <form class="search-form d-flex" action="/" method="get">
         <div class="input-group">
           <input class="form-control" name="q" value="{{ q|default:"" }}" type="search"
-                 placeholder="{% trans 'Search' %}" aria-label="Search">
+                 placeholder="{% trans 'Search headlines…' %}" aria-label="{% trans 'Search headlines' %}" autocomplete="off">
           <button class="btn btn-primary" type="submit">{% trans 'Search' %}</button>
         </div>
       </form>
@@ -66,17 +67,17 @@
   </div>
 </nav>
 
-<div class="container">
+<main id="main-content" class="container site-content" tabindex="-1">
   {% for message in messages %}
-    <div class="alert alert-{{ message.tags }}">{{ message|safe }}</div>
+    <div class="alert alert-{{ message.tags }}" role="status" aria-live="polite">{{ message|safe }}</div>
   {% endfor %}
 
   {% block content %}{% endblock %}
 
-  <div id="footer">
+  <footer id="footer">
     &copy; 2011-2025 <a rel="me" href="https://rollenspiel.social/@Sven">Sven Bröckling</a>
-  </div>
-</div>
+  </footer>
+</main>
 
 {% compress js %}
   <script src="{% static 'vendor/jquery/jquery-3.6.0.min.js' %}"></script>
