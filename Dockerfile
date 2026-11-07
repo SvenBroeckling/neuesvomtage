@@ -12,11 +12,11 @@ RUN apt-get update \
 # Set work directory
 WORKDIR /app
 
-RUN curl --proto '=https' --tlsv1.2 -LsSf https://github.com/astral-sh/uv/releases/download/0.6.12/uv-installer.sh | sh
+RUN curl --proto '=https' --tlsv1.2 -LsSf https://github.com/astral-sh/uv/releases/download/0.13.7/uv-installer.sh | sh
 
-# Install Python dependencies
-COPY pyproject.toml /app/
-RUN /root/.local/bin/uv sync
+# Install Python dependencies exactly as locked, without the dev group
+COPY pyproject.toml uv.lock /app/
+RUN /root/.local/bin/uv sync --frozen --no-dev --no-install-project
 
 FROM python:3.13-slim
 
