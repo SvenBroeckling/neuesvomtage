@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-from django.http import HttpResponseRedirect
+from django.db import DatabaseError, connection
+from django.http import HttpResponse, HttpResponseRedirect
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -40,3 +41,12 @@ class XhrFeedOlderNewsView(TemplateView):
         context["q"] = self.request.GET.get("q", None)
         context["top_word_values"] = list(TopWord.objects.top_10().values_list("word", flat=True))
         return context
+
+
+def healthz(request):
+    """Cheap liveness check for the container healthcheck: no template, one database round trip."""
+    try:
+        connection.ensure_connection()
+    except DatabaseError:
+        return HttpResponse("database unavailable", status=503, content_type="text/plain")
+    return HttpResponse("ok", content_type="text/plain")

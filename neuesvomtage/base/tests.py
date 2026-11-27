@@ -5,7 +5,11 @@ when you run "manage.py test".
 Replace this with more appropriate tests for your application.
 """
 
+from unittest import mock
+
+from django.db import OperationalError
 from django.test import TestCase
+from django.urls import reverse
 
 from base.templatetags.base_extras import highlight_entry_title, highlight_search
 
@@ -43,3 +47,17 @@ class HighlightSearchTests(TestCase):
         result = highlight_entry_title("News roundup", "news", ["news"])
 
         self.assertEqual(str(result), '<span class="search-accent">News</span> roundup')
+
+
+class HealthzTests(TestCase):
+    def test_returns_ok_when_database_is_reachable(self):
+        response = self.client.get(reverse("healthz"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"ok")
+
+    def test_returns_503_when_database_is_unreachable(self):
+        with mock.patch("base.views.connection.ensure_connection", side_effect=OperationalError):
+            response = self.client.get(reverse("healthz"))
+
+        self.assertEqual(response.status_code, 503)

@@ -8,6 +8,7 @@ from base import views
 
 urlpatterns = [
     path("", views.IndexView.as_view(), name="index"),
+    path("healthz/", views.healthz, name="healthz"),
     path("base/", include("base.urls")),
     path("quiz/", include("quiz.urls")),
     path("admin/doc/", include("django.contrib.admindocs.urls")),
