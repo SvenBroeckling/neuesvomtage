@@ -5,6 +5,7 @@ import os
 from django.core.management import BaseCommand
 from django.conf import settings
 
+from base import page_cache
 from base.models import Entry, TopWord, TopWordLemmaWord
 
 DIR = os.path.join(settings.BASE_DIR, "contrib")
@@ -74,3 +75,4 @@ class Command(BaseCommand):
         TopWord.objects.all().delete()
         for tw in word_list.sorted_list(min_count=10):
             TopWord.objects.create(word=tw[0], count=tw[1])
+        page_cache.invalidate()

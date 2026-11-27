@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from django.core.management.base import BaseCommand
 from django.db import connection
 
+from base import page_cache
 from base.models import Entry, Feed
 
 
@@ -25,3 +26,5 @@ class Command(BaseCommand):
             list(executor.map(_update, Feed.objects.all()))
 
         Entry.objects.filter(fetched_at__lte=datetime.datetime.now() - datetime.timedelta(days=60)).delete()
+        # Feed.update() also uses QuerySet.update(), which sends no signal.
+        page_cache.invalidate()

@@ -1,12 +1,15 @@
 #!/usr/bin/env python
 from django.db import DatabaseError, connection
 from django.http import HttpResponse, HttpResponseRedirect
+from django.utils.decorators import method_decorator
 from django.views import View
 from django.views.generic import TemplateView
 
 from base.models import Feed, TopWord
+from base.page_cache import cache_until_feeds_update
 
 
+@method_decorator(cache_until_feeds_update, name="dispatch")
 class IndexView(TemplateView):
     template_name = "base/index.html"
 
@@ -32,6 +35,7 @@ class IndexView(TemplateView):
         return context
 
 
+@method_decorator(cache_until_feeds_update, name="dispatch")
 class XhrFeedOlderNewsView(TemplateView):
     template_name = "base/xhr_feed_older_news.html"
 
