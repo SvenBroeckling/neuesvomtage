@@ -12,7 +12,7 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 
 DEBUG = True if os.environ["DEBUG"] == "True" else False
 DEBUG_TOOLBAR = True if os.environ.get("DEBUG_TOOLBAR", "False") == "True" else False
-ADMINS = (("Sven Bröckling", "sven@broeckling.de"),)
+ADMINS = ("sven@broeckling.de",)
 MANAGERS = ADMINS
 
 ALLOWED_HOSTS = os.environ["ALLOWED_HOSTS"].split(",")
@@ -36,14 +36,10 @@ SESSION_COOKIE_AGE = 60 * 60 * 24 * 365  # 1 year
 
 # Media
 MEDIA_URL = os.environ.get("MEDIA_URL", "/media/")
-MEDIA_ROOT = os.path.join(
-    BASE_DIR, os.environ.get("MEDIA_ROOT_RELATIVE", "media_files")
-)
+MEDIA_ROOT = os.path.join(BASE_DIR, os.environ.get("MEDIA_ROOT_RELATIVE", "media_files"))
 
 STATIC_URL = os.environ.get("STATIC_URL", "static/")
-STATIC_ROOT = os.path.join(
-    BASE_DIR, os.environ.get("STATIC_ROOT_RELATIVE", "static_files")
-)
+STATIC_ROOT = os.path.join(BASE_DIR, os.environ.get("STATIC_ROOT_RELATIVE", "static_files"))
 
 STATICFILES_FINDERS = (
     "django.contrib.staticfiles.finders.FileSystemFinder",
@@ -130,9 +126,7 @@ MESSAGE_TAGS = {messages.ERROR: "danger"}
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {
-        "mail_admins": {"level": "ERROR", "class": "django.utils.log.AdminEmailHandler"}
-    },
+    "handlers": {"mail_admins": {"level": "ERROR", "class": "django.utils.log.AdminEmailHandler"}},
     "loggers": {
         "django.request": {
             "handlers": ["mail_admins"],

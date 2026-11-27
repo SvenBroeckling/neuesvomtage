@@ -30,9 +30,7 @@ class Command(BaseCommand):
         for feed in Feed.objects.filter(Q(favicon__exact="") | Q(favicon__isnull=True)):
 
             try:
-                icons = favicon.get(
-                    feed.site_url, headers={"User-Agent": USER_AGENT}, timeout=15
-                )
+                icons = favicon.get(feed.site_url, headers={"User-Agent": USER_AGENT}, timeout=15)
                 icon = get_square_icon(icons)
                 print(feed.site_url)
             except:

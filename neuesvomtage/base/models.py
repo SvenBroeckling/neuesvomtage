@@ -77,16 +77,14 @@ class Feed(models.Model):
 
             try:
                 ca = datetime(*e.updated_parsed[:-2])
-            except (AttributeError, TypeError):
+            except AttributeError, TypeError:
                 ca = datetime.now()
 
             count = self.entry_set.filter(title=e.title, url=lnk).count()
 
             if not count:
                 try:
-                    self.entry_set.create(
-                        title=e.title, is_new=True, created_at=ca, url=lnk
-                    )
+                    self.entry_set.create(title=e.title, is_new=True, created_at=ca, url=lnk)
                 except DataError:
                     pass
 

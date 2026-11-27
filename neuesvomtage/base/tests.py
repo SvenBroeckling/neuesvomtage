@@ -30,8 +30,7 @@ class HighlightSearchTests(TestCase):
 
         self.assertEqual(
             str(result),
-            '&lt;<span class="search-accent">News</span>&gt; daily '
-            '<span class="search-accent">NEWS</span>',
+            '&lt;<span class="search-accent">News</span>&gt; daily <span class="search-accent">NEWS</span>',
         )
 
     def test_returns_text_unchanged_without_search_query(self):

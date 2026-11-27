@@ -34,9 +34,7 @@ def random_items(model, key="id", count=1):
 def csv_response_for_queryset(qs, fields=None):
     model = qs.model
     response = HttpResponse(mimetype="text/csv")
-    response["Content-Disposition"] = "attachment; filename=%s.csv" % slugify(
-        model.__name__
-    )
+    response["Content-Disposition"] = "attachment; filename=%s.csv" % slugify(model.__name__)
     writer = csv.writer(response, quoting=csv.QUOTE_ALL)
     # Write headers to CSV file
     if fields:

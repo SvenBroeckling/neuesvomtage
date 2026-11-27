@@ -74,9 +74,7 @@ class Migration(migrations.Migration):
                 ("sort", models.IntegerField(default=1000)),
                 (
                     "category",
-                    models.ForeignKey(
-                        on_delete=django.db.models.deletion.CASCADE, to="base.Category"
-                    ),
+                    models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to="base.Category"),
                 ),
             ],
             options={
@@ -86,8 +84,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="entry",
             name="feed",
-            field=models.ForeignKey(
-                on_delete=django.db.models.deletion.CASCADE, to="base.Feed"
-            ),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to="base.Feed"),
         ),
     ]

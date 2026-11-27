@@ -15,9 +15,7 @@ class IndexView(TemplateView):
     def get_context_data(self, **kwargs):
         feeds = Feed.objects.filter(include_in_quiz=True)
         headline = Entry.objects.filter(feed__in=feeds).order_by("?")[0]
-        answers = [headline.feed] + list(
-            feeds.exclude(id=headline.feed.id).order_by("?")[:3]
-        )
+        answers = [headline.feed] + list(feeds.exclude(id=headline.feed.id).order_by("?")[:3])
         random.shuffle(answers)
 
         context = super().get_context_data(**kwargs)
@@ -35,7 +33,7 @@ class IndexView(TemplateView):
                 format_html(
                     '<span class="quiz-result-label">Richtig</span>'
                     '<span class="quiz-result-copy">&bdquo;<a href="{}">{}</a>&ldquo; '
-                    'stammt von <strong>{}</strong>.</span>',
+                    "stammt von <strong>{}</strong>.</span>",
                     headline.url,
                     headline.title,
                     answer.title,
@@ -53,7 +51,7 @@ class IndexView(TemplateView):
                 format_html(
                     '<span class="quiz-result-label">Falsch</span>'
                     '<span class="quiz-result-copy">&bdquo;<a href="{}">{}</a>&ldquo; '
-                    'stammt von <strong>{}</strong>.</span>',
+                    "stammt von <strong>{}</strong>.</span>",
                     headline.url,
                     headline.title,
                     headline.feed.title,

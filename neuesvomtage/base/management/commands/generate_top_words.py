@@ -54,11 +54,7 @@ class WordList:
             self.words[word]["count"] += 1
 
     def sorted_list(self, min_count=0):
-        sl = [
-            (x[0], x[1]["count"])
-            for x in self.words.items()
-            if x[1]["count"] > min_count
-        ]
+        sl = [(x[0], x[1]["count"]) for x in self.words.items() if x[1]["count"] > min_count]
         return sorted(sl, key=lambda x: x[1])
 
 
@@ -67,9 +63,7 @@ class Command(BaseCommand):
     words = {}
 
     def handle(self, *args, **options):
-        entries = Entry.objects.filter(
-            created_at__gte=datetime.datetime.now() - datetime.timedelta(days=1)
-        )
+        entries = Entry.objects.filter(created_at__gte=datetime.datetime.now() - datetime.timedelta(days=1))
         word_list = WordList()
 
         for e in entries:
