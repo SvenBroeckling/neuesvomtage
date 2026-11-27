@@ -7,10 +7,12 @@ Replace this with more appropriate tests for your application.
 
 from unittest import mock
 
+from django.core.management import call_command
 from django.db import OperationalError
 from django.test import TestCase
 from django.urls import reverse
 
+from base.models import Category, Feed
 from base.templatetags.base_extras import highlight_entry_title, highlight_search
 
 
@@ -61,3 +63,16 @@ class HealthzTests(TestCase):
             response = self.client.get(reverse("healthz"))
 
         self.assertEqual(response.status_code, 503)
+
+
+class UpdateFeedsCommandTests(TestCase):
+    def test_updates_every_feed(self):
+        category = Category.objects.create(name="News")
+        Feed.objects.create(category=category, title="A", url="https://a.example/feed")
+        Feed.objects.create(category=category, title="B", url="https://b.example/feed")
+
+        with mock.patch.object(Feed, "update", autospec=True) as update:
+            call_command("update_feeds")
+
+        self.assertCountEqual([call.args[0].title for call in update.call_args_list], ["A", "B"])
+

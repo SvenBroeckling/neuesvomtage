@@ -1,4 +1,4 @@
-FROM python:3.13 AS builder
+FROM python:3.14 AS builder
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -7,25 +7,27 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
     postgresql-client \
     curl \
+    libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Set work directory
 WORKDIR /app
 
-RUN curl --proto '=https' --tlsv1.2 -LsSf https://github.com/astral-sh/uv/releases/download/0.13.7/uv-installer.sh | sh
+RUN curl --proto '=https' --tlsv1.2 -LsSf https://github.com/astral-sh/uv/releases/download/0.13.10/uv-installer.sh | sh
 
-# Install Python dependencies exactly as locked, without the dev group
+# Install Python dependencies exactly as locked, without the dev group.
+# psycopg[c] is compiled here against libpq-dev; the runtime image only needs libpq5.
 COPY pyproject.toml uv.lock /app/
 RUN /root/.local/bin/uv sync --frozen --no-dev --no-install-project
 
-FROM python:3.13-slim
+FROM python:3.14-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    curl libpq-dev libmagic1 \
+    curl libpq5 libmagic1 \
     && rm -rf /var/lib/apt/lists/*
 
 
