@@ -65,7 +65,9 @@ if os.environ.get("DATABASE_ENGINE", None) is None:
 else:
     DATABASES = {
         "default": {
-            "ENGINE": os.environ["DATABASE_ENGINE"],
+            # The old alias "postgresql_psycopg2" still works in Django, but django-cachalot only caches
+            # databases whose ENGINE is on its supported list, so map it to the current name.
+            "ENGINE": os.environ["DATABASE_ENGINE"].replace("postgresql_psycopg2", "postgresql"),
             "NAME": os.environ["DATABASE_NAME"],
             "USER": os.environ["DATABASE_USER"],
             "PASSWORD": os.environ["DATABASE_PASSWORD"],
@@ -136,10 +138,9 @@ LOGGING = {
     },
 }
 
-SILENCED_SYSTEM_CHECKS = [
-    "cachalot.W001",
-    "cachalot.W002",
-]  # cachalot complaining about wrong redis cache, but uses it
+# W001: cachalot does not list Django's own RedisCache as supported, but works with it.
+# Keep W002 ("no supported database") enabled: silencing it hid that cachalot was switched off.
+SILENCED_SYSTEM_CHECKS = ["cachalot.W001"]
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",
